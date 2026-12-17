@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A static showcase of the Rust Search Engine interface, using local sample data.">
+    <meta name="theme-color" content="#f5f7f4">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./app.css">
+    <title>Fieldwork — UI showcase</title>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Fieldwork home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M7 23.5 13.4 8l5.2 12.2 3-7.1 3.4 10.4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">fieldwork<span>.</span></span>
+      </a>
+
+      <div class="topbar-center">
+        <span class="status-dot" id="api-dot"></span>
+        <span id="api-status">Loading local sample index…</span>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="index-count" id="index-count">— pages</span>
+        <span class="preview-badge">STATIC SHOWCASE</span>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-line"></span>Your corner of the web</span>
+          <h1 id="hero-title">Find your way<br>through <em>the noise.</em></h1>
+          <p>A frontend-only preview, powered by sample documents in your browser.</p>
+        </div>
+
+        <form class="search-form" id="search-form" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+          </svg>
+          <input
+            id="query"
+            class="query-input"
+            name="q"
+            type="search"
+            placeholder="Search the sample index"
+            aria-label="Search the sample index"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="512"
+          >
+          <button class="clear-button" id="clear-button" type="button" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="submit-button" type="submit" aria-label="Search">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="8.7" cy="8.7" r="5.6" stroke="currentColor" stroke-width="1.6"></circle>
+              <path d="m13 13 3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+          </button>
+        </form>
+
+        <div class="search-hint">
+          <span>Try</span>
+          <button class="query-example" type="button" data-query='"rust search"'>a phrase</button>
+          <span>or</span>
+          <button class="query-example" type="button" data-query="title:rust">a title filter</button>
+          <span class="hint-divider">·</span>
+          <kbd>/</kbd><span>to focus</span>
+        </div>
+
+        <div class="notice" id="notice" role="status" aria-live="polite" hidden>
+          <span class="notice-icon" aria-hidden="true"></span>
+          <p id="notice-message"></p>
+          <button id="notice-close" class="notice-close" type="button" aria-label="Dismiss message">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="workspace" id="workspace" hidden aria-label="Search results">
+        <div class="results-column">
+          <div class="results-heading">
+            <div>
+              <span class="section-kicker">INDEX RESULTS</span>
+              <h2 id="results-title">Results</h2>
+            </div>
+            <span class="result-total" id="result-total"></span>
+          </div>
+
+          <div class="result-list" id="result-list" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span class="empty-symbol" aria-hidden="true">⌕</span>
+            <h3 id="empty-title">No matches this time</h3>
+            <p id="empty-message">Try another phrase or broaden your search.</p>
+          </div>
+
+          <nav class="pagination" id="pagination" aria-label="Search result pages" hidden>
+            <button class="page-button" id="previous-button" type="button">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m12 4-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Previous
+            </button>
+            <span class="page-indicator" id="page-indicator"></span>
+            <button class="page-button" id="next-button" type="button">
+              Next
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m8 4 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </nav>
+        </div>
+
+        <aside class="side-column" aria-label="Index information">
+          <section class="side-card index-card">
+            <div class="card-topline">
+              <span class="card-icon index-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 5.5h16M4 12h16M4 18.5h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  <circle cx="18" cy="18.5" r="2" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </span>
+              <span class="card-label">SAMPLE INDEX</span>
+            </div>
+            <strong class="side-count" id="side-count">—</strong>
+            <span class="side-count-label">sample pages loaded</span>
+            <div class="card-rule"></div>
+            <p class="side-copy">Search runs in this browser over the bundled preview dataset. No backend is connected.</p>
+          </section>
+
+          <section class="side-card syntax-card">
+            <div class="card-topline">
+              <span class="card-icon syntax-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M14 4l-4 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="card-label">SEARCH TIPS</span>
+            </div>
+            <ul class="syntax-list">
+              <li><code>"exact phrase"</code><span>Match a phrase</span></li>
+              <li><code>rust AND async</code><span>Require both terms</span></li>
+              <li><code>title:guide</code><span>Search a specific field</span></li>
+            </ul>
+          </section>
+
+          <section class="crawl-note">
+            <span class="crawl-note-mark" aria-hidden="true">i</span>
+            <div>
+              <strong>Static preview</strong>
+              <p>These sample results demonstrate the interface only. No crawler runs and no requests are sent to the linked sites.</p>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="first-run" id="first-run" hidden aria-live="polite">
+        <div class="first-run-art" aria-hidden="true">
+          <svg viewBox="0 0 120 90" fill="none">
+            <path d="M18 68h84M27 58V31h66v27M36 31V20h48v11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M39 44h18M39 51h31M76 44h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="87" cy="59" r="12" fill="#e1eddb" stroke="currentColor" stroke-width="2"/>
+            <path d="m96 68 8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="section-kicker">A FRESH START</span>
+          <h2>The sample index is empty.</h2>
+          <p>This frontend-only preview has no crawler or backend. Add documents to its JSON sample file to try the UI.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>FIELDWORK SEARCH</span>
+      <span class="footer-note">A static frontend preview — no backend.</span>
+      <div class="footer-links">
+        <a href="https://github.com/everythingisopensource/rust-search-engine" target="_blank" rel="noopener noreferrer">Source</a>
+        <a href="https://github.com/everythingisopensource/rust-search-engine-frontend" target="_blank" rel="noopener noreferrer">Showcase source</a>
+        <a href="https://github.com/everythingisopensource/rust-search-engine/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+[
+  {
+    "title": "The Rust Programming Language",
+    "url": "https://doc.rust-lang.org/book/",
+    "body": "An approachable guide to Rust fundamentals, from variables and ownership to concurrency and building complete programs.",
+    "category": "Language"
+  },
+  {
+    "title": "Getting Started with Rust",
+    "url": "https://www.rust-lang.org/learn/get-started",
+    "body": "Install the Rust toolchain, write a first program, and learn how the compiler and package manager fit together.",
+    "category": "Getting started"
+  },
+  {
+    "title": "Understanding Ownership and Borrowing",
+    "url": "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html",
+    "body": "Learn how Rust tracks values, references, and lifetimes to provide memory safety without a garbage collector.",
+    "category": "Language"
+  },
+  {
+    "title": "Cargo: Rust's Build Tool and Package Manager",
+    "url": "https://doc.rust-lang.org/cargo/",
+    "body": "Use Cargo to create projects, manage dependencies, run tests, and produce optimized Rust builds.",
+    "category": "Tooling"
+  },
+  {
+    "title": "Asynchronous Programming with Tokio",
+    "url": "https://tokio.rs/tokio/tutorial",
+    "body": "Build asynchronous Rust applications with tasks, timers, networking primitives, and the Tokio runtime.",
+    "category": "Async Rust"
+  },
+  {
+    "title": "Axum: An Ergonomic Rust Web Framework",
+    "url": "https://docs.rs/axum/latest/axum/",
+    "body": "Compose HTTP routes, extractors, middleware, and response types to build services with the Tokio ecosystem.",
+    "category": "Web development"
+  },
+  {
+    "title": "Building a Rust Inverted Index for Search",
+    "url": "https://en.wikipedia.org/wiki/Inverted_index",
+    "body": "A Rust inverted index maps terms to the documents containing them, making full-text search efficient over a corpus.",
+    "category": "Search"
+  },
+  {
+    "title": "BM25 and Rust Search Result Ranking",
+    "url": "https://en.wikipedia.org/wiki/Okapi_BM25",
+    "body": "Explore a probabilistic ranking function used by Rust search projects, combining term frequency, document frequency, and document length.",
+    "category": "Search"
+  },
+  {
+    "title": "A Practical Introduction to Rust Search Crawlers",
+    "url": "https://en.wikipedia.org/wiki/Web_crawler",
+    "body": "Understand how a Rust search crawler discovers URLs, retrieves pages, follows policies, and prepares documents for indexing.",
+    "category": "Crawling"
+  },
+  {
+    "title": "Responsive Interfaces for Rust Search",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
+    "body": "Design an adaptable Rust search interface with flexible layouts, accessible controls, and responsive CSS techniques.",
+    "category": "Frontend"
+  },
+  {
+    "title": "URL Parsing and Safe Links in Rust Search",
+    "url": "https://docs.rs/url/latest/url/",
+    "body": "Parse and normalize web addresses in Rust search applications while validating schemes, hosts, and redirect destinations.",
+    "category": "Web development"
+  },
+  {
+    "title": "Testing Rust Search with Realistic Queries",
+    "url": "https://en.wikipedia.org/wiki/Information_retrieval",
+    "body": "Evaluate a Rust search engine with representative queries, relevant documents, and information-retrieval ranking measures.",
+    "category": "Search"
+  }
+]
