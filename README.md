@@ -6,7 +6,7 @@ A public, static showcase of the Rust Search Engine frontend. It is designed to 
 
 ## Try it
 
-Open the published preview: **[Fieldwork UI Showcase](https://everythingisopensource.github.io/rust-search-engine-frontend/)**
+The expected Pages URL is **[Fieldwork UI Showcase](https://everythingisopensource.github.io/rust-search-engine-frontend/)**. The repository owner must first enable Pages in **Settings → Pages** and set the build source to **GitHub Actions**; the workflow deploys automatically after that.
 
 Try a query such as `rust`, `"ownership and borrowing"`, `title:tokio`, or `rust OR axum`. Search results, pagination, empty states, and mobile layouts are driven by the bundled sample data. Use the `/` key to focus the search field.
 
